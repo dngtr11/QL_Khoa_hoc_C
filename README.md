@@ -43,12 +43,12 @@ Roles are seeded on start-up; the first admin is created only when `Seed:AdminEm
 ## Run
 ```bash
 cd baitaplon
-dotnet run                # http://localhost:5227  (API + React app)
+dotnet run                # http://localhost:8082  (API + React app)
 ```
-- Swagger UI (Development only): http://localhost:5227/swagger — use **Authorize** with the token from `POST /api/auth/login`.
+- Swagger UI (Development only): http://localhost:8082/swagger — use **Authorize** with the token from `POST /api/auth/login`.
 - Logs: console + `logs/app-YYYYMMDD.log` (14 days).
 
-Front-end development with hot reload: `cd ClientApp && npm ci && npm run dev` (proxies `/api` to port 5227).
+Front-end development with hot reload: `cd ClientApp && npm ci && npm run dev` (proxies `/api` to port 8082).
 To publish the front-end into the app: `npm run build` (outputs to `wwwroot/`), then rebuild the .NET project.
 
 ## Run with Docker (no .NET/SQL Server/Node needed on the host)
