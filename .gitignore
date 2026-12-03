@@ -1,0 +1,30 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+*.log
+launchSettings.local.json
+appsettings.*.local.json
+
+## React app (built into baitaplon/wwwroot by Vite)
+baitaplon/ClientApp/node_modules/
+baitaplon/ClientApp/dist/
+baitaplon/ClientApp/.env.local
+baitaplon/wwwroot/app/
+
+## Runtime uploads
+baitaplon/uploads/
+uploads/
+
+## Runtime logs
+baitaplon/logs/
+logs/
+
+## Local secrets
+.env
+
+## Office temp files
+~$*

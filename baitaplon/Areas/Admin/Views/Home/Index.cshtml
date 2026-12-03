@@ -1,0 +1,59 @@
+@model AdminDashboardResponse
+@{
+    ViewData["Title"] = "Administration";
+    var vn = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+    var max = Model.RevenueSeries.Count == 0 ? 0 : Model.RevenueSeries.Max(p => p.Revenue);
+}
+<h1 class="h4 mb-3">Dashboard <small class="text-muted fs-6">@Model.FromDate.ToString("yyyy-MM-dd") &ndash; @Model.ToDate.ToString("yyyy-MM-dd")</small></h1>
+
+<div class="row row-cols-2 row-cols-lg-4 g-3 mb-3">
+    @foreach (var (label, value) in new[]
+    {
+        ("Gross revenue", Model.TotalRevenue.ToString("N0", vn) + " ₫"),
+        ("Platform revenue", Model.PlatformRevenue.ToString("N0", vn) + " ₫"),
+        ("Paid out to instructors", Model.InstructorEarnings.ToString("N0", vn) + " ₫"),
+        ("Average order", Model.AverageOrderValue.ToString("N0", vn) + " ₫"),
+        ("Orders", Model.TotalOrders.ToString()),
+        ("Pending orders", Model.PendingOrders.ToString()),
+        ("Students", Model.TotalStudents.ToString()),
+        ("Instructors", Model.TotalInstructors.ToString()),
+        ("Courses", Model.TotalCourses.ToString()),
+        ("Published courses", Model.PublishedCourses.ToString()),
+        ("Failed orders", Model.FailedOrders.ToString()),
+        ("Cancelled orders", Model.CancelledOrders.ToString()),
+    })
+    {
+        <div class="col"><div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">@label</div><div class="display-6">@value</div>
+        </div></div></div>
+    }
+</div>
+
+<div class="card mb-3"><div class="card-header">Revenue by month</div><div class="card-body">
+    @if (Model.RevenueSeries.Count == 0 || max == 0) { <p class="text-muted mb-0">No revenue in this period.</p> }
+    else
+    {
+        @foreach (var p in Model.RevenueSeries)
+        {
+            var pct = (int)Math.Round((double)(p.Revenue / max) * 100);
+            <div class="d-flex align-items-center mb-1">
+                <span class="me-2 small text-muted" style="width:5rem">@p.Period</span>
+                <div class="progress flex-grow-1" role="progressbar" aria-valuenow="@pct" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width:@pct%"></div></div>
+                <span class="ms-2 small" style="width:8rem; text-align:right">@p.Revenue.ToString("N0", vn)</span>
+            </div>
+        }
+    }
+</div></div>
+
+<div class="card"><div class="card-header">Top courses</div>
+    <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>Course</th><th class="text-end">Students</th><th class="text-end">Revenue</th></tr></thead>
+        <tbody>
+        @foreach (var t in Model.TopCourses)
+        {
+            <tr><td>@t.Title</td><td class="text-end">@t.TotalStudents</td><td class="text-end">@t.Revenue.ToString("N0", vn)</td></tr>
+        }
+        @if (Model.TopCourses.Count == 0) { <tr><td colspan="3" class="text-muted">No data yet.</td></tr> }
+        </tbody>
+    </table></div>
+</div>

@@ -1,0 +1,14 @@
+@model DeleteImpactResponse
+@if (!Model.HasRelatedData)
+{
+    <div class="alert alert-secondary">Nothing else depends on this item.</div>
+}
+else
+{
+    <div class="alert alert-warning">
+        Deleting it will also remove <strong>@Model.TotalRelated</strong> related record(s). Orders, payments and wallets are never deleted.
+        <ul class="mb-0 mt-2">
+            @foreach (var i in Model.Items) { <li>@i.Label: <strong>@i.Count</strong></li> }
+        </ul>
+    </div>
+}

@@ -1,0 +1,27 @@
+@model CategoryRequest
+@{
+    var editing = ViewBag.Id != null;
+    ViewData["Title"] = editing ? "Edit category" : "New category";
+}
+<h1 class="h4 mb-3">@ViewData["Title"]</h1>
+<div class="card" style="max-width: 560px"><div class="card-body">
+    <form method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" maxlength="200" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Slug" class="form-label">Slug (URL-friendly, unique)</label>
+            <input asp-for="Slug" class="form-control" maxlength="200" />
+            <span asp-validation-for="Slug" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-brand">Save</button>
+        <a class="btn btn-link" asp-action="Index">Cancel</a>
+    </form>
+</div></div>

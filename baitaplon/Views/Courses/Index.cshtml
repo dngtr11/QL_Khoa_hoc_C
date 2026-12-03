@@ -1,0 +1,90 @@
+@model CourseListViewModel
+@{ ViewData["Title"] = "Courses"; }
+
+<h1 class="h3 mb-3">Courses</h1>
+
+<form method="get" class="card card-body mb-4" id="filter-form">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label for="keyword" class="form-label small mb-1">Keyword</label>
+            <input id="keyword" name="keyword" value="@Model.Keyword" class="form-control" placeholder="Search by title" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="categoryId" class="form-label small mb-1">Category</label>
+            <select id="categoryId" name="categoryId" class="form-select">
+                <option value="">All</option>
+                @foreach (var c in Model.Categories)
+                {
+                    <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="level" class="form-label small mb-1">Level</label>
+            <select id="level" name="level" class="form-select">
+                <option value="">Any</option>
+                @foreach (var l in new[] { "BEGINNER", "INTERMEDIATE", "ADVANCED" })
+                {
+                    <option value="@l" selected="@(Model.Level == l)">@l</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-1">
+            <label for="minPrice" class="form-label small mb-1">Min</label>
+            <input id="minPrice" name="minPrice" type="number" min="0" step="1000" value="@Model.MinPrice" class="form-control" />
+        </div>
+        <div class="col-6 col-md-1">
+            <label for="maxPrice" class="form-label small mb-1">Max</label>
+            <input id="maxPrice" name="maxPrice" type="number" min="0" step="1000" value="@Model.MaxPrice" class="form-control" />
+        </div>
+        <div class="col-12 col-md-1 d-grid"><button class="btn btn-brand" type="submit">Go</button></div>
+    </div>
+</form>
+
+<p class="text-muted small" id="result-count">@Model.TotalElements course(s) found</p>
+
+<div id="results">
+    @if (Model.Courses.Count == 0)
+    {
+        <div class="alert alert-info">No courses match your filters.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mb-4">
+            @foreach (var course in Model.Courses)
+            {
+                <div class="col"><partial name="_CourseCard" model="course" /></div>
+            }
+        </div>
+        <partial name="_Pager" model="(Model.PageNumber, Model.TotalPages)" />
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // AJAX filtering: re-submit the form with fetch and swap only the results block (the plain GET form still works without JS).
+        (function () {
+            var form = document.getElementById('filter-form');
+            if (!form || !window.fetch || !window.DOMParser) return;
+            var timer;
+            function load(url, push) {
+                fetch(url, { headers: { 'X-Requested-With': 'fetch' } })
+                    .then(function (r) { return r.text(); })
+                    .then(function (html) {
+                        var doc = new DOMParser().parseFromString(html, 'text/html');
+                        document.getElementById('results').innerHTML = doc.getElementById('results').innerHTML;
+                        document.getElementById('result-count').textContent = doc.getElementById('result-count').textContent;
+                        if (push) history.replaceState(null, '', url);
+                    })
+                    .catch(function () { form.submit(); });
+            }
+            function query() { return '?' + new URLSearchParams(new FormData(form)).toString(); }
+            form.addEventListener('submit', function (e) { e.preventDefault(); load(location.pathname + query(), true); });
+            form.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { load(location.pathname + query(), true); }, 350); });
+            document.getElementById('results').addEventListener('click', function (e) {
+                var a = e.target.closest('.pagination a');
+                if (a) { e.preventDefault(); load(a.getAttribute('href'), true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            });
+        })();
+    </script>
+}

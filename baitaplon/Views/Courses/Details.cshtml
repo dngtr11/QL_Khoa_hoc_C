@@ -1,0 +1,86 @@
+@model CourseDetailViewModel
+@{
+    var c = Model.Course;
+    ViewData["Title"] = c.Title;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+    var price = c.DiscountPrice ?? c.Price;
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a asp-action="Index">Courses</a></li>
+    <li class="breadcrumb-item active" aria-current="page">@c.Title</li>
+</ol></nav>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        @if (!string.IsNullOrEmpty(c.ThumbnailUrl))
+        {
+            <img src="@c.ThumbnailUrl" class="img-fluid rounded mb-3 w-100 course-thumb" alt="@c.Title" />
+        }
+        <h1 class="h3">@c.Title</h1>
+        <p class="text-muted">
+            <span class="badge text-bg-light border">@c.CategoryName</span> <span class="badge text-bg-info">@c.Level</span>
+            &middot; by @c.InstructorName &middot; @(c.TotalStudents ?? 0) students
+            @if (c.RatingAvg != null) { <text>&middot; &#9733; @c.RatingAvg?.ToString("0.0") (@(c.TotalReviews ?? 0))</text> }
+        </p>
+        <p>@c.ShortDescription</p>
+        @if (!string.IsNullOrWhiteSpace(c.Description)) { <div class="mb-4" style="white-space: pre-line">@c.Description</div> }
+
+        <h2 class="h5">Course content</h2>
+        @if (Model.Sections.Count == 0) { <p class="text-muted">The instructor has not added content yet.</p> }
+        else
+        {
+            <div class="accordion mb-4" id="sections">
+                @foreach (var (s, i) in Model.Sections.Select((s, i) => (s, i)))
+                {
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#sec-@s.Id" aria-expanded="@(i == 0 ? "true" : "false")">
+                                @s.Title <span class="ms-2 badge text-bg-secondary">@(s.Lessons?.Count ?? 0)</span>
+                            </button>
+                        </h3>
+                        <div id="sec-@s.Id" class="accordion-collapse collapse @(i == 0 ? "show" : "")">
+                            <ul class="list-group list-group-flush">
+                                @foreach (var l in s.Lessons ?? new())
+                                {
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>@l.Title <small class="text-muted">(@l.Type)</small></span>
+                                        @if (l.IsPreview == true) { <span class="badge text-bg-success">Preview</span> }
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <h2 class="h5">Reviews</h2>
+        @if (Model.Reviews.Count == 0) { <p class="text-muted">No reviews yet.</p> }
+        @foreach (var r in Model.Reviews)
+        {
+            <div class="border-bottom py-2">
+                <strong>@r.StudentName</strong>
+                <span class="text-warning" aria-label="@r.Rating out of 5">@(new string('★', r.Rating))@(new string('☆', 5 - r.Rating))</span>
+                <div>@r.Comment</div>
+            </div>
+        }
+    </div>
+
+    <aside class="col-12 col-lg-4">
+        <div class="card shadow-sm position-sticky" style="top: 1rem">
+            <div class="card-body">
+                <p class="h4 text-brand mb-1">@price.ToString("N0", culture) &#8363;</p>
+                @if (c.DiscountPrice != null) { <p class="text-muted text-decoration-line-through">@c.Price.ToString("N0", culture) &#8363;</p> }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-brand w-100" href="/app/courses/@c.Id">Open in learning portal</a>
+                }
+                else
+                {
+                    <a class="btn btn-brand w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Courses", new { id = c.Id })">Sign in to enroll</a>
+                }
+            </div>
+        </div>
+    </aside>
+</div>

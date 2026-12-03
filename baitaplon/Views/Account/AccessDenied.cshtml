@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Access denied"; Context.Response.StatusCode = 403; }
+<div class="text-center py-5">
+    <p class="display-3 fw-bold text-brand mb-0">403</p>
+    <h1 class="h3">Access denied</h1>
+    <p class="text-muted">Your account does not have permission to open this page.</p>
+    <a class="btn btn-brand" asp-area="" asp-controller="Home" asp-action="Index">Back to home</a>
+</div>

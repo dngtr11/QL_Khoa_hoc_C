@@ -1,0 +1,8 @@
+@model DeleteImpactResponse
+@{ ViewData["Title"] = "Delete category"; var cat = (CategoryResponse)ViewBag.Category; }
+<h1 class="h4 mb-3">Delete category &ldquo;@cat.Name&rdquo;?</h1>
+<partial name="_DeleteImpact" model="Model" />
+<form method="post" class="mt-3">
+    <button type="submit" class="btn btn-danger">@(Model.HasRelatedData ? "Delete everything listed above" : "Delete")</button>
+    <a class="btn btn-link" asp-action="Index">Cancel</a>
+</form>

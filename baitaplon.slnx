@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="baitaplon/baitaplon.csproj" />
+  <Project Path="tests/baitaplon.Tests/baitaplon.Tests.csproj" />
+</Solution>

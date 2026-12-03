@@ -1,0 +1,19 @@
+:root { --brand: #4f46e5; --brand-dark: #1e1b4b; }
+.bg-brand { background-color: var(--brand-dark); }
+.text-brand { color: var(--brand); }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover { background: #4338ca; border-color: #4338ca; color: #fff; }
+
+.course-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.course-thumb-empty { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); }
+.course-card { transition: transform .12s ease, box-shadow .12s ease; }
+.course-card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12) !important; }
+
+.hero { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; border-radius: .75rem; }
+.stat-card .display-6 { font-size: 1.6rem; }
+.auth-card { max-width: 460px; margin: 2rem auto; }
+
+/* Admin tables stay usable on phones: scroll inside the card, never the page. */
+.table-responsive { -webkit-overflow-scrolling: touch; }
+.admin-nav .nav-link { color: #374151; }
+.admin-nav .nav-link.active { background: var(--brand); color: #fff; }

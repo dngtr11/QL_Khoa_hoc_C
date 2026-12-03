@@ -1,0 +1,24 @@
+@model UpdateUserRequest
+@{ ViewData["Title"] = "Edit user"; var u = (AdminUserResponse)ViewBag.User; }
+<h1 class="h4 mb-3">Edit user <small class="text-muted fs-6">@u.Username</small></h1>
+<div class="row g-3">
+    <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+        <form method="post" asp-action="Edit" asp-route-id="@u.Id" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="mb-3"><label asp-for="FullName" class="form-label">Full name</label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger small"></span></div>
+            <div class="mb-3"><label asp-for="Email" class="form-label">Email</label><input asp-for="Email" type="email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+            <div class="mb-3"><label asp-for="Role" class="form-label">Role</label>
+                <select asp-for="Role" class="form-select" asp-items='new SelectList(new[] { "STUDENT", "INSTRUCTOR", "ADMIN" })'></select></div>
+            <button type="submit" class="btn btn-brand">Save</button>
+            <a class="btn btn-link" asp-action="Index">Back</a>
+        </form>
+    </div></div></div>
+    <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+        <h2 class="h6">Reset password</h2>
+        <form method="post" asp-action="ResetPassword" asp-route-id="@u.Id">
+            <label for="np" class="form-label">New password (min 8 characters)</label>
+            <input id="np" name="newPassword" type="password" class="form-control mb-3" minlength="8" autocomplete="new-password" required />
+            <button type="submit" class="btn btn-outline-danger">Reset password</button>
+        </form>
+    </div></div></div>
+</div>

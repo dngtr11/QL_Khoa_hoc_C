@@ -1,0 +1,33 @@
+@model CourseResponse
+@{
+    var price = Model.DiscountPrice ?? Model.Price;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+}
+<div class="card h-100 shadow-sm course-card">
+    @if (!string.IsNullOrEmpty(Model.ThumbnailUrl))
+    {
+        <img src="@Model.ThumbnailUrl" class="card-img-top course-thumb" alt="@Model.Title" loading="lazy" />
+    }
+    else
+    {
+        <div class="course-thumb course-thumb-empty" aria-hidden="true"></div>
+    }
+    <div class="card-body d-flex flex-column">
+        <div class="mb-1">
+            <span class="badge text-bg-light border">@Model.CategoryName</span>
+            @if (!string.IsNullOrEmpty(Model.Level)) { <span class="badge text-bg-info">@Model.Level</span> }
+        </div>
+        <h2 class="h6 card-title">
+            <a class="stretched-link text-decoration-none text-dark" asp-area="" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a>
+        </h2>
+        <p class="card-text small text-muted flex-grow-1">@Model.ShortDescription</p>
+        <div class="small text-muted mb-2">
+            @(Model.InstructorName) &middot; @(Model.TotalStudents ?? 0) students
+            @if (Model.RatingAvg != null) { <text>&middot; &#9733; @Model.RatingAvg?.ToString("0.0")</text> }
+        </div>
+        <div class="fw-bold text-brand">
+            @price.ToString("N0", culture) &#8363;
+            @if (Model.DiscountPrice != null) { <small class="text-muted text-decoration-line-through ms-1">@Model.Price.ToString("N0", culture)</small> }
+        </div>
+    </div>
+</div>
